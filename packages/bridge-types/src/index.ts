@@ -130,6 +130,8 @@ export interface ToolPropertySchema {
   /** Nested property definitions for type:'object' properties */
   properties?: Record<string, ToolPropertySchema>;
   required?: string[];
+  /** Item schema for type:'array' properties */
+  items?: ToolPropertySchema;
 }
 
 /**
@@ -354,7 +356,7 @@ export interface ConcurrencyStats {
 // ─── Protocol Constants ──────────────────────────────────────────────────────
 
 /** Current protocol version. Hub and Bridge must agree on this. */
-export const ACCORDO_PROTOCOL_VERSION = "1";
+export const ACCORDO_PROTOCOL_VERSION = "2024-11-05";
 
 /** Default Hub port */
 export const DEFAULT_HUB_PORT = 3000;

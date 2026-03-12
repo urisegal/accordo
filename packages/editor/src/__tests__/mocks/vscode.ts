@@ -237,6 +237,59 @@ export class EventEmitter<T> {
   }
 }
 
+// ── Location (for SourceBreakpoint) ──────────────────────────────────────────
+
+export class Location {
+  constructor(
+    readonly uri: Uri,
+    readonly range: Range,
+  ) {}
+}
+
+// ── SourceBreakpoint ────────────────────────────────────────────────────────
+
+export class SourceBreakpoint {
+  readonly enabled: boolean;
+  readonly condition: string | undefined;
+  readonly logMessage: string | undefined;
+  readonly location: Location;
+
+  constructor(
+    location: Location,
+    enabled?: boolean,
+    condition?: string,
+    logMessage?: string,
+  ) {
+    this.location = location;
+    this.enabled = enabled ?? true;
+    this.condition = condition;
+    this.logMessage = logMessage;
+  }
+}
+
+// ── debug ───────────────────────────────────────────────────────────────────
+
+export const debug = {
+  get breakpoints() {
+    return mockDebugState.breakpoints;
+  },
+  addBreakpoints: vi.fn().mockImplementation((bps: SourceBreakpoint[]) => {
+    mockDebugState.breakpoints.push(...bps);
+  }),
+  removeBreakpoints: vi.fn().mockImplementation((bps: SourceBreakpoint[]) => {
+    mockDebugState.breakpoints = mockDebugState.breakpoints.filter(
+      (b: SourceBreakpoint) => !bps.includes(b),
+    );
+  }),
+};
+
+/**
+ * Mutable debug state for tests. Reset in beforeEach.
+ */
+export const mockDebugState = {
+  breakpoints: [] as SourceBreakpoint[],
+};
+
 // ── env ──────────────────────────────────────────────────────────────────────
 
 export const env = {

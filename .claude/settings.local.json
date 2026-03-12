@@ -11,7 +11,11 @@
       "WebFetch(domain:vshaxe.github.io)",
       "WebFetch(domain:vscode-api.js.org)",
       "WebFetch(domain:raw.githubusercontent.com)",
-      "WebFetch(domain:leonardomontini.dev)"
+      "WebFetch(domain:leonardomontini.dev)",
+      "Bash(pnpm -r run build 2>&1)",
+      "Bash(pnpm -r run test 2>&1)",
+      "Bash(cd /Users/uri/VSCode_Projects/accordo/packages/editor && npx vitest run src/__tests__/debug.test.ts 2>&1 | head -50)",
+      "Bash(npx vitest run src/__tests__/debug.test.ts 2>&1)"
     ]
   }
 }

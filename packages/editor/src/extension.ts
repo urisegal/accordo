@@ -14,6 +14,7 @@ import type { ExtensionToolDefinition } from "@accordo/bridge-types";
 import { editorTools } from "./tools/editor.js";
 import { terminalTools, registerTerminalLifecycle } from "./tools/terminal.js";
 import { layoutTools } from "./tools/layout.js";
+import { debugTools } from "./tools/debug.js";
 
 // ── BridgeAPI (minimal interface — full type lives in accordo-bridge) ─────────
 
@@ -25,12 +26,13 @@ interface BridgeAPI {
   ): vscode.Disposable;
 }
 
-// ── All 21 tools ──────────────────────────────────────────────────────────────
+// ── All tools ─────────────────────────────────────────────────────────────────
 
 const allTools: ExtensionToolDefinition[] = [
   ...editorTools,
   ...terminalTools,
   ...layoutTools,
+  ...debugTools,
 ];
 
 // ── activate ──────────────────────────────────────────────────────────────────
